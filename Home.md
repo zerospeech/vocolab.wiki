@@ -128,25 +128,11 @@ Now you can run the following commands :
 * `voco worker:run -t eval` : run the evaluation worker.
 * `voco worker:run -t update`: run the update worker.
 
-## Documentation ![WIP](https://img.shields.io/badge/-WORK%20IN%20PROGRESS-orange)
-
-The [samples' folder](../blob/master/samples/) contains some examples of challenges/users & leaderboards to allow illustration of 
-how the tool works.
-
-> The samples folder is a ![WIP](https://img.shields.io/badge/-WORK%20IN%20PROGRESS-orange)
-
-1. [Installation & Setup]()
-2. [Quick Start]()
-3. [Administration]()
-4. [Configurations]()
-5. [Examples]()
-6. [Evaluations]()
-
 ## Testing ![WIP](https://img.shields.io/badge/-TODO-red)
 
 To run tests, execute the following command : `pytest`
 
-For more information on tests, see [docs/testing](docs/testing.md)
+For more information on tests, see [docs/testing]()
 
 
 ## Licence
@@ -157,7 +143,7 @@ Copyright (C) 2021 Nicolas Hamilakis, CoML TEAM, École Normale Supérieure Pari
 This program and all its files are licenced under the GNU GENERAL PUBLIC LICENSE Version 3;
 This program comes with ABSOLUTELY NO WARRANTY;
 This is free software, and you are welcome to redistribute it under certain conditions;
-For more information on the Terms & Conditions see the details in the [LICENCE.txt](LICENCE.txt) file attached to this project,
+For more information on the Terms & Conditions see the details in the [LICENCE.txt](../blob/master/LICENCE.txt) file attached to this project,
 or consult the online version of the [GPL v3](https://choosealicense.com/licenses/gpl-3.0/)
 
 
