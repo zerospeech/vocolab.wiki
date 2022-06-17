@@ -24,11 +24,12 @@ VC_MAIL_PORT: 25
 VC_MAIL_SERVER: "mail.vocolab.com"
 VC_MAIL_TLS: "True"
 VC_MAIL_SSL: "False"
+
 ```
 
 **API_BASE_URL** defines the entry point for the api you need to replace it with your own domain.
 **admin_email** defines the email of the platform administrator
-**MAIL\_****\*** defines SMTP setting which are usefull for user authentification. 
+**MAIL\*\***\_\***\*****\*****\***\*\*\* defines SMTP setting which are usefull for user authentification. 
 
 > If you do not have an smtp server you can use a gmail account as smpt more info [here](https://kinsta.com/blog/gmail-smtp-server/).
 
@@ -53,9 +54,9 @@ Test that the CLI is correctly setup by running `docker-compose exec api voco he
 
 ## Create a Challenge
 
-The first thing you will need to do once the platform is up and running is create a challenge so that users can submit to it. 
+The first thing you will need to do once the platform is up and running is to create a challenge so that users can submit to it. 
 
-Inside the samples folder create a challenge.json file containing the following :
+Inside the samples folder, create a challenge.json file containing the following :
 
 ```json
 [{
@@ -70,10 +71,10 @@ Inside the samples folder create a challenge.json file containing the following 
 
 ```
 
-This will allow creating a challenge named `test-challenge` that starts at the 30th of June 2022 without an end 
+This allows creating a challenge named `test-challenge` that starts at the 30th of June 2022 without an end 
 date.
 
-The URL referers to the page that contains information about the challenge if you have not set it up you can leave this field empty for now.
+The URL referrers to the page that contains information about the challenge if you have not set it up, you can leave this field empty for now.
 
 > As with all examples you can replace all the fields with your own values.
 
@@ -91,11 +92,11 @@ You should be able to see your challenge by running :
 
 ```
 
-You might notice that we set our challenge to non active this means it will not accept sumbissions at this point.
+You might notice that we set our challenge to non-active, this means it will not accept submissions at this point.
 
 ## Create a leaderboard
 
-Next step will be to create a leaderboard so that we can show submission results.
+The next step will be to create a leaderboard so that we can show submission results.
 
 Create a `leaderboard.json` file in the samples directory :
 
@@ -131,22 +132,22 @@ This will create the leaderboard entry.
 **archived**: allows to set a leaderboard as non dynamic, no new submissions can be added.
 **static_files**: this allows to extract some static files from evaluation (such as generated audio/image etc).
 
-## Setup an evaluator
+## Set up an evaluator
 
 > In this example we use the default docker setup in which the eval worker is in the same server as the 
 > api so no networking/storage sync needs to happen.
 > In most cases a different server might be needed for evaluation as they might be costly so you can 
 > see how to setup remote evaluation in the [Evaluation Section](evaluations).
 
-First we need to create an evaluation script. An evaluation script will receive as argument the path to
+First, we need to create an evaluation script. An evaluation script will receive as argument the path to
 the submission entry that needs to be evaluated.
 
 > For more information on submission directory structure see [Submissions Section](submissions)
 
-The evaluator dir is setup to the `containers/evaluators` directory which is mounted on api and evaluation worker.
-As an example we will use the test_eval.py which generates a random `scores.json` file you can replace it with your own file. 
+The evaluator DIR is set up to the `containers/evaluators` directory which is mounted on API and evaluation worker.
+As an example we will use the test_eval.py which generates a random `scores.json` file, you can replace it with your own file. 
 
-Once your script is ready we need to add it to the `index.yml` file at the root of the directory so it can be discoverable. 
+Once your script is ready, we need to add it to the `index.yml` file at the root of the directory, so it can be discoverable. 
 
 ```yaml
 evaluators:
@@ -161,59 +162,74 @@ evaluators:
     script_path: /app-data/evaluators/test_eval.py
     executor_arguments:
       - "-OO" # run with optimizations
+
 ```
 
 **executor**: the type of executor to use (python, bash, etc...)
 
 > In the default docker version only python & bash are available, you need to either alter the base 
-worker.Dockerfile to add your own dependencies or perform a native installation of your eval worker.
+> worker.Dockerfile to add your own dependencies or perform a native installation of your eval worker.
 
 **script_path**: the absolute path of your script.
 **executor_arguments**: a list of optional arguments to pass to your executor.
 
 Once the script and the index are done we need to register the evaluators, we can do that using the following command : 
 
-	`docker-compose exec api voco evaluators:discover localhost`
-    
+```
+`docker-compose exec api voco evaluators:discover localhost`
+
+```
+
 You can list the evaluators registered with this command :
 
-	`docker-compose exec api voco evaluators`
-    
+```
+`docker-compose exec api voco evaluators`
 
-Next we can link our evaluator to our challenge so that all submissions use this script for evaluation :
+```
 
-	`docker-compose exec api voco challenges:set 1 evaluator 2`
-    
+Next, we can link our evaluator to our challenge so that all submissions use this script for evaluation :
+
+```
+`docker-compose exec api voco challenges:set 1 evaluator 2`
+
+```
+
 We can see that the evaluator has been correctly set up using the command : 
 
-	`docker-compose exec api voco challenges -a`
-    
-    
+```
+`docker-compose exec api voco challenges -a`
+
+```
+
 And then proceed to activate your challenge : 
 
-	`docker-compose exec api voco challenges:set 1 active true`
-    
-Now as long as the challenge has not has not expired (reached end_date) it will accept submissions.
+```
+`docker-compose exec api voco challenges:set 1 active true`
+
+```
+
+Now, as long as the challenge has not expired (reached end_date) it will accept submissions.
 
 > A challenge can accept submissions as long as its active and the current date is between start and end date 
 > parameters.
 
-
 ## Submit
 
-If we want to test our evaluation pipeline we need first to create a user
+If we want to test our evaluation pipeline, we need first to create a user
 
 #### New user
 
-A user can be created by going to [http://localhost:8000/page/new-user](http://localhost:8000/page/new-user)
+A user can be created by going to <http://localhost:8000/page/new-user>
 And fill in your information, once the form is filled you should receive an email allowing you to validate your account. 
 
 You can list all users in the platform using the command : 
 
-	`docker-compose exec api voco users`
-    
+```
+docker-compose exec api voco users
 
-Now that the user is created you can upload a sample submission to your challenge using our upload script. 
+```
+
+Now that the user is created, you can upload a sample submission to your challenge using our upload script. 
 
 > This script is an example client script you can adapt its function to suit your needs.
 
@@ -223,15 +239,60 @@ First create a python environment and install dependencies :
 $ python3 -m venv myenv
 $ source myenv/bin/activate
 $ pip install pandas rich filesplit==3.0.2 pycryptodome requests
+
 ```
 
-Once this is done you can upload your submission.zip :
+Once this is done, you can upload your submission.zip :
 
 ```bash
 $ python3 scripts/upload.py submission.zip
+
 ```
- 
- 
-[//]: TODO check why evaluation does not happen (message appears to be sending maybe bad route ?
-[//]: some bug in communication or other issue ?
+
+This should upload your zip to the server and launch auto-evaluation.
+
+```bash
+$ docker-compose exec api voco submissions
+
+```
+
+Should show your submission as evaluating or completed if the process has completed.
+Once it is completed, you can run :
+
+```
+$ docker-compose exec voco leaderboards:show 1
+
+```
+
+And see the scores computed.
+
+You can also visit <http://localhost:8000/leaderboards/1/json>
+to see the same leaderboard from the API.
+
+> Of course in a production environment you will not access your API from the localhost URL so you need to 
+> configure a reverse proxy to allow external users to connect to your API.
+> See how to setup a reverse proxy in the [Setup Section](setup#reverse-proxy)
+
+## Client Access
+
+Your users will access your backend via the API, so they will need some tools to help them.
+You will probably have a website describing your challenge and how to participate.
+A set of tools to interact with the backend will need to be provided in addition to VocoLab.
+
+#### Website
+
+For description of a challenge the content of the website is mostly static, we find that the best tool 
+to build such a website is to use static site generators, such as [hugo](https://gohugo.io), [sphinx](https://www.sphinx-doc.org/en/master/#), [jekyll](https://jekyllrb.com) or any other. 
+
+You can see our website used for the [Zero Resource Challenge Series](https://zerospeech.com) as an example. This site was created using hugo.
+
+#### Dynamic leaderboards
+
+To create a dynamic leaderboard, our recommendation is to use the [DataTables](https://datatables.net) JavaScript library, which allows you to build dynamic tables from json objects. With a setup like this, you could connect your datatable to pull data directly from the API (<https://api.example.com/leaderboard/1/json>) and make your leaderboard auto-update when a new submission is added.
+
+#### Upload
+
+For submission upload, we have an example script (scripts/upload.py) that you can modify to suit your case.
+You could also add an upload section on your page, by using the API directly in JavaScript.
+
 
